@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#09070a">
+  <meta name="description" content="Jane Calico: Blood Moon — a gothic Wild West action game.">
+  <title>Jane Calico: Blood Moon</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main id="gameShell" aria-label="Jane Calico: Blood Moon game">
+    <canvas id="gameCanvas" tabindex="0" aria-label="Top-down action game arena. Move Jane Calico, aim, and defeat the vampire uprising."></canvas>
+
+    <div class="film-grain" aria-hidden="true"></div>
+    <div class="letterbox top" aria-hidden="true"></div>
+    <div class="letterbox bottom" aria-hidden="true"></div>
+
+    <section id="hud" class="hud is-hidden" aria-label="Game status">
+      <div class="hud-left">
+        <div class="hud-nameplate">
+          <span class="eyebrow">SILVER-STAR MARSHAL</span>
+          <strong>JANE CALICO</strong>
+        </div>
+        <div class="hearts" id="hearts" aria-label="Health"></div>
+        <div class="meter-wrap">
+          <div class="meter-label"><span>DEADEYE</span><kbd>Q</kbd></div>
+          <div class="meter deadeye-meter"><i id="deadeyeFill"></i></div>
+        </div>
+      </div>
+
+      <div class="hud-center" aria-live="polite">
+        <span id="chapterLabel" class="chapter-label">CHAPTER I</span>
+        <strong id="objectiveText">Hold the main street</strong>
+        <span id="objectiveProgress">0 / 12</span>
+      </div>
+
+      <div class="hud-right">
+        <div class="bounty"><span>BOUNTY</span><strong id="scoreText">$0000</strong></div>
+        <div class="ammo" id="ammo" aria-label="Revolver ammunition"></div>
+        <button id="pauseBtn" class="icon-btn" type="button" aria-label="Pause game">Ⅱ</button>
+      </div>
+    </section>
+
+    <div id="bossHud" class="boss-hud is-hidden" aria-live="polite">
+      <div class="boss-title"><span>THE RAIL BARON</span><strong>SILAS VALE</strong></div>
+      <div class="boss-meter"><i id="bossFill"></i></div>
+    </div>
+
+    <div id="toast" class="toast is-hidden" aria-live="polite"></div>
+    <div id="liveRegion" class="sr-only" aria-live="assertive"></div>
+
+    <section id="titleScreen" class="screen title-screen" aria-labelledby="gameTitle">
+      <div class="title-scenery" aria-hidden="true">
+        <div class="blood-moon"></div>
+        <div class="jane-silhouette">
+          <i class="hat"></i><i class="head"></i><i class="body"></i><i class="coat coat-left"></i><i class="coat coat-right"></i><i class="gun-arm"></i>
+        </div>
+      </div>
+      <div class="title-content">
+        <p class="kicker"><span></span> A GOTHIC WESTERN <span></span></p>
+        <h1 id="gameTitle"><span>JANE CALICO</span><em>BLOOD MOON</em></h1>
+        <p class="tagline">The frontier has teeth.</p>
+        <div class="title-actions">
+          <button id="startBtn" class="btn btn-primary" type="button"><span>BEGIN THE HUNT</span><small>Enter Perdition</small></button>
+          <button id="howBtn" class="btn btn-ghost" type="button">HOW TO PLAY</button>
+        </div>
+        <div class="title-meta">
+          <span id="bestScoreTitle">BEST BOUNTY — $0000</span>
+          <span>⋆</span>
+          <button id="muteBtn" class="text-btn" type="button" aria-pressed="false">SOUND ON</button>
+          <span>⋆</span>
+          <button id="motionBtn" class="text-btn" type="button" aria-pressed="false">MOTION FULL</button>
+        </div>
+      </div>
+      <p class="desktop-hint">Headphones recommended · Best played full screen</p>
+    </section>
+
+    <section id="storyScreen" class="screen story-screen is-hidden" aria-labelledby="storyTitle">
+      <div class="story-frame">
+        <span id="storyNumber" class="story-number">01</span>
+        <div class="story-art" aria-hidden="true">
+          <div class="story-moon"></div>
+          <div class="story-town"></div>
+          <div class="story-rider"></div>
+        </div>
+        <div class="story-copy">
+          <p id="storyOverline" class="kicker">PERDITION, NEW MEXICO · 1891</p>
+          <h2 id="storyTitle">The sun went down.<br>The dead got up.</h2>
+          <p id="storyBody">Rail baron Silas Vale bought the town's water, its chapel, and every lawman but one. Tonight, his midnight train carries something hungry.</p>
+          <button id="storyNextBtn" class="btn btn-primary" type="button">RIDE ON</button>
+          <button id="storySkipBtn" class="text-btn" type="button">Skip story</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="chapterCard" class="chapter-card is-hidden" aria-live="polite">
+      <span id="chapterCardNum">CHAPTER I</span>
+      <h2 id="chapterCardTitle">DUST AT SUNDOWN</h2>
+      <p id="chapterCardText">Hold Perdition's main street until the bell stops tolling.</p>
+    </section>
+
+    <section id="upgradeScreen" class="screen upgrade-screen is-hidden" aria-labelledby="upgradeTitle">
+      <div class="upgrade-panel">
+        <p class="kicker">CAMPFIRE · TAKE A BREATH</p>
+        <h2 id="upgradeTitle">Choose your edge</h2>
+        <p>The night only gets meaner.</p>
+        <div id="upgradeCards" class="upgrade-cards"></div>
+      </div>
+    </section>
+
+    <section id="pauseScreen" class="screen pause-screen is-hidden" aria-labelledby="pauseTitle">
+      <div class="pause-panel">
+        <p class="kicker">THE NIGHT WAITS</p>
+        <h2 id="pauseTitle">Paused</h2>
+        <div class="menu-stack">
+          <button id="resumeBtn" class="btn btn-primary" type="button">RESUME</button>
+          <button id="controlsBtn" class="btn btn-ghost" type="button">CONTROLS</button>
+          <button id="pauseMuteBtn" class="btn btn-ghost" type="button">SOUND ON</button>
+          <button id="restartBtn" class="btn btn-ghost danger" type="button">RESTART RUN</button>
+          <button id="titleBtn" class="text-btn" type="button">Return to title</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="screen result-screen is-hidden" aria-labelledby="resultTitle">
+      <div class="result-panel">
+        <p id="resultKicker" class="kicker">DAWN BREAKS OVER PERDITION</p>
+        <h2 id="resultTitle">The night is over.</h2>
+        <p id="resultBody" class="result-body">Silas Vale turns to ash on the morning wind. Jane holsters the last silver round.</p>
+        <div class="rank-seal" aria-label="Final rank">
+          <span>BOUNTY RANK</span>
+          <strong id="rankText">GUNSLINGER</strong>
+        </div>
+        <dl class="result-stats">
+          <div><dt>Bounty</dt><dd id="finalScore">$0000</dd></div>
+          <div><dt>Vampires</dt><dd id="finalKills">0</dd></div>
+          <div><dt>Accuracy</dt><dd id="finalAccuracy">0%</dd></div>
+          <div><dt>Best combo</dt><dd id="finalCombo">×0</dd></div>
+        </dl>
+        <div class="result-actions">
+          <button id="playAgainBtn" class="btn btn-primary" type="button">RIDE AGAIN</button>
+          <button id="resultTitleBtn" class="btn btn-ghost" type="button">TITLE</button>
+        </div>
+      </div>
+    </section>
+
+    <dialog id="helpDialog" class="help-dialog" aria-labelledby="helpTitle">
+      <form method="dialog">
+        <header>
+          <div><p class="kicker">MARSHAL'S FIELD GUIDE</p><h2 id="helpTitle">How to survive</h2></div>
+          <button class="close-btn" value="close" aria-label="Close controls">×</button>
+        </header>
+        <div class="controls-grid">
+          <div class="control"><kbd>WASD</kbd><span><strong>Move</strong>Keep distance. Use arrow keys too.</span></div>
+          <div class="control"><kbd>CLICK</kbd><span><strong>Aim & fire</strong>Six silver rounds. Make them count.</span></div>
+          <div class="control"><kbd>R</kbd><span><strong>Reload</strong>A full cylinder takes a moment.</span></div>
+          <div class="control"><kbd>SPACE</kbd><span><strong>Dodge</strong>Briefly untouchable while rolling.</span></div>
+          <div class="control"><kbd>Q</kbd><span><strong>Deadeye</strong>Slow the horde when the meter is full.</span></div>
+          <div class="control"><kbd>F</kbd><span><strong>Quick shot</strong>Keyboard shot at the nearest threat.</span></div>
+        </div>
+        <div class="help-tip"><span>TIP</span> The last round in the cylinder hits harder. Red marks on the ground warn of incoming attacks.</div>
+        <button class="btn btn-primary dialog-done" value="close">READY</button>
+      </form>
+    </dialog>
+
+    <div id="touchControls" class="touch-controls is-hidden" aria-label="Touch controls">
+      <div id="movePad" class="move-pad" aria-label="Movement joystick"><i id="moveKnob"></i></div>
+      <div class="touch-actions">
+        <button id="touchDeadeye" class="touch-btn special" aria-label="Activate Deadeye"><span>Q</span>DEADEYE</button>
+        <button id="touchDodge" class="touch-btn" aria-label="Dodge"><span>↝</span>DODGE</button>
+        <button id="touchFire" class="touch-btn fire" aria-label="Fire at nearest vampire"><span>✦</span>FIRE</button>
+        <button id="touchReload" class="touch-btn small" aria-label="Reload">RELOAD</button>
+      </div>
+    </div>
+  </main>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>
