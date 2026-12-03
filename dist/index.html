@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
   <meta name="theme-color" content="#110b0b">
-  <meta name="description" content="Jane Calico: Blood Moon County — a supernatural Old West open-world action and exploration game.">
-  <title>Jane Calico: Blood Moon County</title>
+  <meta name="description" content="Wild West Game — a 3D open-world frontier adventure with horses, towns, missions, and free roaming.">
+  <title>Wild West Game</title>
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
-  <main id="gameShell" aria-label="Jane Calico: Blood Moon County game">
-    <canvas id="gameCanvas" tabindex="0" aria-label="Open-world action game. Explore Blood Moon County as Jane Calico."></canvas>
+  <main id="gameShell" aria-label="Wild West Game">
+    <canvas id="gameCanvas" tabindex="0" aria-label="Open-world Western game. Ride, explore towns, meet people, and complete missions."></canvas>
     <div id="reticle" class="reticle is-hidden" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
     <div id="damageFlash" class="damage-flash" aria-hidden="true"></div>
     <div id="cinematicBars" class="cinematic-bars is-hidden" aria-hidden="true"></div>
@@ -71,14 +71,14 @@
       <div class="title-sky" aria-hidden="true"><div class="moon"></div><div class="ridge ridge-back"></div><div class="ridge ridge-front"></div></div>
       <img class="title-jane" src="./assets/jane-calico-character.png" alt="Jane Calico, a red-haired Old West gunslinger in a cream hat and turquoise concho belt">
       <div class="title-copy">
-        <p class="overline">A SUPERNATURAL OPEN-WORLD WESTERN</p>
-        <h1 id="gameTitle"><span>JANE CALICO</span><em>BLOOD MOON COUNTY</em></h1>
-        <p class="title-lede">Ride anywhere. Take jobs. Steal horses. Break the law. Hunt what comes out after sundown.</p>
+        <p class="overline">A 3D OPEN-WORLD WESTERN</p>
+        <h1 id="gameTitle"><span>WILD WEST</span><em>GAME</em></h1>
+        <p class="title-lede">Ride anywhere. Meet townspeople. Take jobs. Explore the county at your own pace.</p>
         <div class="feature-row" aria-label="Game features">
-          <span>OPEN COUNTY</span><span>HORSES &amp; WAGONS</span><span>BOUNTY PURSUITS</span><span>STORY MISSIONS</span>
+          <span>OPEN COUNTY</span><span>HORSES &amp; WAGONS</span><span>TOWNS &amp; PEOPLE</span><span>STORY MISSIONS</span>
         </div>
         <div class="title-actions">
-          <button id="startBtn" class="button primary" type="button"><strong>NEW GAME</strong><small>Ride into Blood Moon County</small></button>
+          <button id="startBtn" class="button primary" type="button"><strong>START GAME</strong><small>Ride into the Wild West</small></button>
           <button id="continueBtn" class="button secondary is-hidden" type="button"><strong>CONTINUE</strong><small>Return to your last safe trail</small></button>
           <button id="titleHelpBtn" class="button bare" type="button">CONTROLS &amp; FIELD GUIDE</button>
         </div>
@@ -110,16 +110,20 @@
           <button id="closeHelpBtn" class="close-button" type="button" aria-label="Close field guide">×</button>
         </header>
         <div class="controls-grid">
-          <article><kbd>WASD</kbd><div><strong>MOVE</strong><p>Walk or steer. Hold <kbd>SHIFT</kbd> to sprint or gallop.</p></div></article>
-          <article><kbd>MOUSE</kbd><div><strong>AIM &amp; FIRE</strong><p>Aim with the pointer and left-click. Press <kbd>R</kbd> to reload.</p></div></article>
+          <article><kbd>WASD</kbd><div><strong>MOVE &amp; STEER</strong><p>Walk on foot or steer a horse or wagon. Arrow keys also work.</p></div></article>
+          <article><kbd>SHIFT</kbd><div><strong>RUN &amp; GALLOP</strong><p>Hold while moving to sprint on foot or gallop on horseback.</p></div></article>
+          <article><kbd>MOUSE / F</kbd><div><strong>LOOK &amp; OPTIONAL COMBAT</strong><p>Move the mouse to look. Left-click or press <kbd>F</kbd> to use the equipped weapon.</p></div></article>
           <article><kbd>E</kbd><div><strong>INTERACT</strong><p>Talk, search, enter doors, mount a horse, or drive a wagon.</p></div></article>
           <article><kbd>SPACE</kbd><div><strong>DODGE / JUMP</strong><p>Dodge on foot. Jump obstacles while mounted.</p></div></article>
-          <article><kbd>Q</kbd><div><strong>DEADEYE</strong><p>Slow the moment and reveal supernatural threats. Use <kbd>TAB</kbd> to change weapons.</p></div></article>
-          <article><kbd>M</kbd><div><strong>COUNTY MAP</strong><p>View discovered districts, missions, shops, and your bounty search area.</p></div></article>
+          <article><kbd>R / TAB</kbd><div><strong>EQUIPMENT</strong><p>Press <kbd>R</kbd> to reload. Press <kbd>TAB</kbd> or scroll to change equipment.</p></div></article>
+          <article><kbd>Q</kbd><div><strong>DEADEYE</strong><p>Slow the moment and highlight supernatural danger.</p></div></article>
+          <article><kbd>M / ESC</kbd><div><strong>MAP &amp; PAUSE</strong><p>Press <kbd>M</kbd> for the county map. Press <kbd>ESC</kbd> or <kbd>P</kbd> to pause.</p></div></article>
         </div>
         <div class="guide-notes">
-          <p><span>BOUNTY</span> Crimes only count when witnessed. Break line of sight to escape the posse.</p>
-          <p><span>NIGHTFALL</span> Shops close and vampires leave their nests after sunset.</p>
+          <p><span>FREE ROAM</span> Follow the gold objective or ignore it and explore the county freely.</p>
+          <p><span>HORSES</span> Walk beside a horse and press <kbd>E</kbd> to mount. Hold <kbd>SHIFT</kbd> to gallop.</p>
+          <p><span>BOUNTY</span> Crimes count only when witnessed. Leave the last-known area to escape the posse.</p>
+          <p><span>SAVING</span> Progress saves automatically. Rest at Calico Ranch to heal and save safely.</p>
         </div>
       </div>
     </section>
