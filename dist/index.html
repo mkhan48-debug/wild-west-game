@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1">
   <meta name="theme-color" content="#110b0b">
-  <meta name="description" content="Wild West Game — a 3D open-world frontier adventure with horses, towns, missions, and free roaming.">
+  <meta name="description" content="Wild West Game — explore a historically researched 3D recreation of Tombstone, Arizona Territory in 1882.">
   <title>Wild West Game</title>
   <link rel="stylesheet" href="./styles.css">
 </head>
@@ -30,7 +30,7 @@
       <div class="mission-card panel-cut" aria-live="polite">
         <span class="micro-label">CURRENT TRAIL</span>
         <strong id="missionTitle">FREE ROAM</strong>
-        <p id="objectiveText">Explore Blood Moon County.</p>
+        <p id="objectiveText">Explore Tombstone and Cochise County.</p>
       </div>
 
       <div class="hud-right">
@@ -71,11 +71,11 @@
       <div class="title-sky" aria-hidden="true"><div class="moon"></div><div class="ridge ridge-back"></div><div class="ridge ridge-front"></div></div>
       <img class="title-jane" src="./assets/jane-calico-character.png" alt="Jane Calico, a red-haired Old West gunslinger in a cream hat and turquoise concho belt">
       <div class="title-copy">
-        <p class="overline">A 3D OPEN-WORLD WESTERN</p>
+        <p class="overline">TOMBSTONE, ARIZONA TERRITORY · 1882</p>
         <h1 id="gameTitle"><span>WILD WEST</span><em>GAME</em></h1>
-        <p class="title-lede">Ride anywhere. Meet townspeople. Take jobs. Explore the county at your own pace.</p>
+        <p class="title-lede">Ride through a historically researched recreation of Allen Street, its boardwalks, landmarks and high-desert frontier.</p>
         <div class="feature-row" aria-label="Game features">
-          <span>OPEN COUNTY</span><span>HORSES &amp; WAGONS</span><span>TOWNS &amp; PEOPLE</span><span>STORY MISSIONS</span>
+          <span>HISTORIC TOMBSTONE</span><span>HORSES &amp; WAGONS</span><span>TOWNS &amp; PEOPLE</span><span>STORY MISSIONS</span>
         </div>
         <div class="title-actions">
           <button id="startBtn" class="button primary" type="button"><strong>START GAME</strong><small>Ride into the Wild West</small></button>
@@ -85,7 +85,7 @@
         <p class="save-note">Progress saves privately in this browser. No account or upload required.</p>
       </div>
       <div class="title-corner">
-        <span>PERDITION TERRITORY</span>
+        <span>TOMBSTONE · ARIZONA TERRITORY</span>
         <button id="audioBtn" class="audio-button" type="button" aria-pressed="false" aria-label="Mute sound">SOUND · ON</button>
       </div>
     </section>
@@ -130,15 +130,15 @@
 
     <section id="mapScreen" class="screen map-screen is-hidden" aria-labelledby="mapTitle">
       <div class="map-frame panel-cut">
-        <header><div><p class="overline">BLOOD MOON COUNTY</p><h2 id="mapTitle">Trail Map</h2></div><button id="closeMapBtn" class="close-button" type="button" aria-label="Close map">×</button></header>
-        <canvas id="worldMap" width="1200" height="760" aria-label="Map of Blood Moon County"></canvas>
+        <header><div><p class="overline">COCHISE COUNTY · ARIZONA TERRITORY</p><h2 id="mapTitle">Trail Map</h2></div><button id="closeMapBtn" class="close-button" type="button" aria-label="Close map">×</button></header>
+        <canvas id="worldMap" width="1200" height="760" aria-label="Map of Cochise County and Tombstone"></canvas>
         <footer><span><i class="legend player"></i> JANE</span><span><i class="legend mission"></i> MISSION</span><span><i class="legend safe"></i> SAFEHOUSE</span><span><i class="legend shop"></i> SHOP</span><span><i class="legend danger"></i> VAMPIRE TERRITORY</span></footer>
       </div>
     </section>
 
     <section id="resultScreen" class="screen menu-screen result-screen is-hidden" aria-labelledby="resultTitle">
       <div class="result-panel panel-cut">
-        <p class="overline">BLOOD MOON COUNTY</p>
+        <p class="overline">COCHISE COUNTY · ARIZONA TERRITORY</p>
         <h2 id="resultTitle">The trail ends here.</h2>
         <p id="resultText">Jane wakes at the ranch, lighter in the pocket but ready to ride again.</p>
         <button id="resultBtn" class="button primary" type="button">RIDE AGAIN</button>

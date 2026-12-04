@@ -140,6 +140,37 @@ function createMotes(group, count, random) {
   return { points, geometry, material, positions, phases, heights, count };
 }
 
+function createHeatShimmers(group, count, texture, random) {
+  const shimmers = [];
+  for (let i = 0; i < count; i++) {
+    const material = new THREE.SpriteMaterial({
+      map: texture,
+      color: i % 3 === 0 ? 0xffd7a4 : 0xf2b777,
+      opacity: 0,
+      transparent: true,
+      depthWrite: false,
+      depthTest: true,
+      blending: THREE.AdditiveBlending,
+      fog: true,
+    });
+    const sprite = new THREE.Sprite(material);
+    sprite.renderOrder = 1;
+    sprite.frustumCulled = true;
+    group.add(sprite);
+    shimmers.push({
+      sprite,
+      angle: random() * TAU,
+      radius: 34 + random() * 96,
+      phase: random() * TAU,
+      drift: .22 + random() * .38,
+      width: 8 + random() * 13,
+      height: 2.2 + random() * 3.2,
+      strength: .55 + random() * .45,
+    });
+  }
+  return shimmers;
+}
+
 function createSmokePlume(group, x, z, count, random, smokeTexture, tint = 0x9b8c7d) {
   const positions = new Float32Array(count * 3);
   const phases = new Float32Array(count);
@@ -201,9 +232,21 @@ function setWind(state, context, dt) {
   }
   const length = Math.hypot(targetX, targetZ) || 1;
   targetX /= length; targetZ /= length;
-  state.wind.x = damp(state.wind.x, targetX, 1.1, dt);
-  state.wind.y = damp(state.wind.y, targetZ, 1.1, dt);
-  state.windStrength = damp(state.windStrength, clamp(context.windStrength ?? 1, .15, 2.5), 1.2, dt);
+  const meander = Math.sin(state.time * .037) * .16 + Math.sin(state.time * .011 + 2.4) * .09;
+  const cos = Math.cos(meander), sin = Math.sin(meander);
+  const meanderX = targetX * cos - targetZ * sin;
+  const meanderZ = targetX * sin + targetZ * cos;
+  state.wind.x = damp(state.wind.x, meanderX, .62, dt);
+  state.wind.y = damp(state.wind.y, meanderZ, .62, dt);
+  state.windShiftTimer -= dt;
+  if (state.windShiftTimer <= 0) {
+    state.windShiftTimer = 3.8 + state.random() * 8.5;
+    state.windGustTarget = .68 + state.random() * .77;
+  }
+  state.windGust = damp(state.windGust, state.windGustTarget, state.windGustTarget > state.windGust ? 1.35 : .42, dt);
+  const longPulse = .92 + Math.sin(state.time * .19 + .8) * .08 + Math.sin(state.time * .053) * .1;
+  const regionalStrength = clamp((context.windStrength ?? 1) * state.windGust * longPulse, .12, 2.65);
+  state.windStrength = damp(state.windStrength, regionalStrength, .9, dt);
 }
 
 function updateSpritePool(state, pool, dt, playerX, playerZ) {
@@ -281,10 +324,34 @@ function updateMotes(state, dt, player) {
     position.setXYZ(i, x, motes.positions[index + 1], z);
   }
   position.needsUpdate = true;
-  motes.material.opacity = .22 + state.windStrength * .08;
+  motes.material.opacity = .18 + state.windStrength * .075;
+  motes.material.size = .16 + state.windStrength * .035;
 }
 
-function updateSmokePlumes(state, dt, playerX, playerZ) {
+function updateHeatShimmers(state, dt, player, context) {
+  if (!player) return;
+  const worldTime = Number.isFinite(context.worldTime) ? context.worldTime : null;
+  const daylight = worldTime === null ? .72 : clamp(Math.sin((worldTime - .25) * TAU) * 2.1 + .14, 0, 1);
+  const heat = clamp(context.heatIntensity ?? (.28 + daylight * .72), 0, 1.25);
+  const town = context.districtId === 'dustfall' || context.districtId === 'rail-yard';
+  for (const shimmer of state.heatShimmers) {
+    shimmer.angle += dt * shimmer.drift * (.55 + state.windStrength * .18);
+    const windSlip = Math.sin(state.time * .37 + shimmer.phase) * 5.5;
+    const x = player.x + Math.cos(shimmer.angle) * shimmer.radius + state.wind.x * windSlip;
+    const z = player.z + Math.sin(shimmer.angle) * shimmer.radius + state.wind.y * windSlip;
+    const lift = .65 + shimmer.height * .5 + Math.sin(state.time * .68 + shimmer.phase) * .45;
+    shimmer.sprite.position.set(x, groundHeightAt(x, z) + lift, z);
+    const breathe = 1 + Math.sin(state.time * .92 + shimmer.phase) * .13;
+    shimmer.sprite.scale.set(shimmer.width * breathe, shimmer.height * (1.08 + heat * .2), 1);
+    shimmer.sprite.material.rotation = Math.sin(state.time * .16 + shimmer.phase) * .08;
+    shimmer.sprite.material.opacity = heat * shimmer.strength * (town ? .012 : .017) * (1 + state.windStrength * .1);
+    shimmer.sprite.visible = heat > .08;
+  }
+}
+
+function updateSmokePlumes(state, dt, playerX, playerZ, context) {
+  const worldTime = Number.isFinite(context.worldTime) ? context.worldTime : null;
+  const night = worldTime === null ? .2 : 1 - clamp(Math.sin((worldTime - .25) * TAU) * 2.1 + .14, 0, 1);
   for (const plume of state.smokePlumes) {
     const dx = plume.x - playerX, dz = plume.z - playerZ;
     plume.points.visible = dx * dx + dz * dz < 650 * 650;
@@ -292,18 +359,20 @@ function updateSmokePlumes(state, dt, playerX, playerZ) {
     const position = plume.geometry.attributes.position;
     for (let i = 0; i < plume.count; i++) {
       const phase = (plume.phases[i] + state.time * .035) % 1;
-      const rise = phase * 40;
-      const spread = phase * phase * 10;
-      const x = plume.x + state.wind.x * rise * .45 + plume.drifts[i * 2] * spread + Math.sin(state.time * .3 + i) * phase;
-      const y = plume.baseY + 15 + rise + Math.sin(state.time * .5 + i * 1.7) * .7;
-      const z = plume.z + state.wind.y * rise * .45 + plume.drifts[i * 2 + 1] * spread;
+      const rise = phase * 34;
+      const spread = phase * phase * (8 + state.windStrength * 2.2);
+      const curl = Math.sin(state.time * .32 + i * 1.37 + plume.x * .01) * phase * 1.25;
+      const x = plume.x + state.wind.x * rise * (.38 + state.windStrength * .09) + plume.drifts[i * 2] * spread + curl;
+      const y = plume.baseY + 14 + rise + Math.sin(state.time * .47 + i * 1.7) * .62;
+      const z = plume.z + state.wind.y * rise * (.38 + state.windStrength * .09) + plume.drifts[i * 2 + 1] * spread - curl * .35;
       plume.positions[i * 3] = x;
       plume.positions[i * 3 + 1] = y;
       plume.positions[i * 3 + 2] = z;
       position.setXYZ(i, x, y, z);
     }
     position.needsUpdate = true;
-    plume.material.opacity = .13 + state.windStrength * .035;
+    plume.material.opacity = .105 + state.windStrength * .027 + night * .035;
+    plume.material.size = 4.6 + night * .8 + state.windStrength * .22;
   }
 }
 
@@ -361,14 +430,20 @@ export function createFrontierFX3D(scene, options = {}) {
   const dustTexture = makeRadialTexture(48, [[0, .72], [.28, .5], [.7, .12], [1, 0]], 0xd057);
   const smokeTexture = makeRadialTexture(64, [[0, .72], [.2, .62], [.68, .2], [1, 0]], 0x5a0ce);
   const cloudTexture = makeRadialTexture(64, [[0, .82], [.35, .54], [.72, .16], [1, 0]], 0xc10ad);
+  const heatTexture = makeRadialTexture(48, [[0, .38], [.35, .24], [.76, .06], [1, 0]], 0x1881);
   const quality = options.quality || (typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches ? 'mobile' : 'desktop');
   const mobile = quality === 'mobile' || quality === 'low';
   const trailPool = createSpritePool(group, options.trailCount ?? (mobile ? 30 : 54), dustTexture, 0xc18a5b, 2);
   const gunSmokePool = createSpritePool(group, options.gunSmokeCount ?? (mobile ? 12 : 22), smokeTexture, 0xb8aea0, 3);
   const gusts = createSpritePool(group, options.gustCount ?? (mobile ? 8 : 16), dustTexture, 0xd3a06b, 1);
   const motes = createMotes(group, options.moteCount ?? (mobile ? 90 : 180), random);
+  const heatShimmers = createHeatShimmers(group, options.heatShimmerCount ?? (mobile ? 4 : 8), heatTexture, random);
   const smokeAnchors = options.smokeAnchors || [
     [LOCATIONS3D.saloon.x + 12, LOCATIONS3D.saloon.z - 5, 0x7f746d],
+    [LOCATIONS3D.sheriff.x - 8, LOCATIONS3D.sheriff.z - 12, 0x82776d],
+    [LOCATIONS3D.store.x - 18, LOCATIONS3D.store.z + 14, 0x8a7667],
+    [LOCATIONS3D.stable.x + 10, LOCATIONS3D.stable.z - 10, 0x796b61],
+    [LOCATIONS3D.town.x + 178, LOCATIONS3D.town.z - 64, 0x756d67],
     [LOCATIONS3D.ranch.x - 31, LOCATIONS3D.ranch.z - 10, 0x8e7d70],
     [LOCATIONS3D.depot.x + 22, LOCATIONS3D.depot.z, 0x625f60],
     [LOCATIONS3D.mine.x - 20, LOCATIONS3D.mine.z + 12, 0x6b625d],
@@ -387,10 +462,14 @@ export function createFrontierFX3D(scene, options = {}) {
     time: 0,
     wind: new THREE.Vector2(.96, .28).normalize(),
     windStrength: 1,
+    windGust: .9,
+    windGustTarget: 1,
+    windShiftTimer: 2 + random() * 4,
     trailPool,
     gunSmokePool,
     gusts,
     motes,
+    heatShimmers,
     smokePlumes,
     cloudShadows,
     lightningLight,
@@ -400,7 +479,7 @@ export function createFrontierFX3D(scene, options = {}) {
     autoTrailTimer: 0,
     tempPosition: new THREE.Vector3(),
     tempDirection: new THREE.Vector3(),
-    textures: [dustTexture, smokeTexture, cloudTexture],
+    textures: [dustTexture, smokeTexture, cloudTexture, heatTexture],
     audioMix: { wind: .4, dust: .2, town: 0, hooves: 0, footsteps: 0, storm: 0, train: 0 },
   };
 }
@@ -461,7 +540,8 @@ export function updateFrontierFX3D(state, dt, context = {}) {
   updateSpritePool(state, state.gunSmokePool, dt, playerX, playerZ);
   updateSpritePool(state, state.gusts, dt, playerX, playerZ);
   updateMotes(state, dt, player);
-  updateSmokePlumes(state, dt, playerX, playerZ);
+  updateHeatShimmers(state, dt, player, context);
+  updateSmokePlumes(state, dt, playerX, playerZ, context);
   updateCloudShadows(state, dt, player, storm);
   updateLightning(state, dt, player, storm);
 
@@ -496,6 +576,7 @@ export function disposeFrontierFX3D(state) {
   state.trailPool.length = 0;
   state.gunSmokePool.length = 0;
   state.gusts.length = 0;
+  state.heatShimmers.length = 0;
   state.smokePlumes.length = 0;
   state.cloudShadows.shadows.length = 0;
 }

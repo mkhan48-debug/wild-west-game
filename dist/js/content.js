@@ -1,4 +1,4 @@
-// Narrative and mission data for Jane Calico: Blood Moon County.
+// Historical-fiction narrative and mission data set around Tombstone, Arizona Territory, 1882.
 // The runtime owns all simulation; this file intentionally contains no mutable state.
 
 export const NPC_DEFS = Object.freeze({
@@ -6,33 +6,33 @@ export const NPC_DEFS = Object.freeze({
     id: "sheriff",
     name: "Sheriff Amos Mercer",
     shortName: "Mercer",
-    role: "Sheriff of Dustfall",
+    role: "Tombstone City Marshal",
     faction: "law",
     location: "sheriff",
     offset: { x: 24, y: 42 },
     color: "#34515c",
     accent: "#d7b25d",
-    description: "A tired lawman who knows the county's official story is a lie.",
-    greeting: "Keep that iron low in town, Calico. We have enough graves.",
+    description: "A tired city marshal trying to keep order between Allen Street and the mines.",
+    greeting: "Keep that iron low on Allen Street, Calico. Tombstone has enough graves.",
   },
   rosa: {
     id: "rosa",
     name: "Rosa Vega",
     shortName: "Rosa",
-    role: "Outlaw and Fixer",
+    role: "Allen Street Fixer",
     faction: "outlaw",
     location: "saloon",
     offset: { x: -36, y: 28 },
     color: "#792f38",
     accent: "#e89d64",
     description: "A silver-tongued smuggler with a fast gun and faster plans.",
-    greeting: "Jane Calico. Sit down before somebody respectable sees you.",
+    greeting: "Jane Calico. Sit down before somebody respectable crosses the boardwalk.",
   },
   doc: {
     id: "doc",
     name: "Doctor Inez Navarro",
     shortName: "Doc Inez",
-    role: "County Doctor",
+    role: "Tombstone Doctor",
     faction: "town",
     location: "store",
     offset: { x: 46, y: -18 },
@@ -45,7 +45,7 @@ export const NPC_DEFS = Object.freeze({
     id: "ezra",
     name: "Ezra Bell",
     shortName: "Ezra",
-    role: "Stable Master",
+    role: "Allen Street Stable Master",
     faction: "town",
     location: "stable",
     offset: { x: 54, y: 30 },
@@ -58,7 +58,7 @@ export const NPC_DEFS = Object.freeze({
     id: "mercy",
     name: "Sister Mercy Quinn",
     shortName: "Sister Mercy",
-    role: "Keeper of the Old Chapel",
+    role: "Keeper of the Tombstone Chapel",
     faction: "chapel",
     location: "chapel",
     offset: { x: -18, y: 46 },
@@ -76,18 +76,18 @@ export const NPC_DEFS = Object.freeze({
     location: "town",
     color: "#8c7258",
     accent: "#dfc69c",
-    description: "A Dustfall resident trying to make it to another sunrise.",
+    description: "A Tombstone resident building a life between the mines and Allen Street.",
   },
   deputy: {
     id: "deputy",
-    name: "Dustfall Deputy",
+    name: "Tombstone Deputy",
     shortName: "Deputy",
     role: "Law",
     faction: "law",
     location: "sheriff",
     color: "#314c59",
     accent: "#d2b35e",
-    description: "A sworn deputy who investigates gunfire, theft and frightened witnesses.",
+    description: "A sworn deputy who patrols the boardwalks and investigates frightened witnesses.",
   },
   outlaw: {
     id: "outlaw",
@@ -121,11 +121,11 @@ export const MISSION_DEFS = Object.freeze([
     giver: "sheriff",
     unlockAfter: null,
     location: "sheriff",
-    summary: "Follow a trail the sheriff cannot explain and bring a missing ranch hand home.",
+    summary: "Follow a trail from Tombstone's Huachuca-fed trough and bring a missing ranch hand home.",
     reward: { cash: 180, reputation: 1, unlock: "silverRounds" },
     dialogue: {
       offer: [
-        { speaker: "Mercer", text: "Three cattle drained dry. No tracks leaving the water." },
+        { speaker: "Mercer", text: "Three cattle drained dry beside the Huachuca trough. No tracks leaving the water." },
         { speaker: "Jane", text: "Then whatever fed there did not leave walking." },
         { speaker: "Mercer", text: "Find my missing ranch hand. Quietly, if the night allows it." },
       ],
@@ -136,7 +136,7 @@ export const MISSION_DEFS = Object.freeze([
     },
     steps: [
       { type: "talk", target: "sheriff", objective: "Speak with Sheriff Mercer" },
-      { type: "inspect", target: "dry_trough", location: "town", radius: 80, objective: "Inspect the dry watering trough" },
+      { type: "inspect", target: "dry_trough", location: "town", radius: 80, objective: "Inspect the Allen Street watering trough" },
       { type: "inspect", target: "bloody_tracks", location: "chapel", radius: 75, objective: "Follow the bloodless tracks toward the chapel" },
       { type: "goTo", target: "cemetery", location: "cemetery", radius: 170, objective: "Search the cemetery after sundown" },
       { type: "eliminate", target: "vampire", count: 4, location: "cemetery", objective: "Drive off the cemetery stalkers" },
@@ -147,15 +147,15 @@ export const MISSION_DEFS = Object.freeze([
   {
     id: "silver_run",
     act: 2,
-    title: "Six Minutes to Midnight",
+    title: "Six Miles to Fairbank",
     giver: "rosa",
     unlockAfter: "watering_hole",
     location: "saloon",
-    summary: "Steal a wagon of seized silver before a midnight train carries it out of reach.",
+    summary: "Recover a wagon of seized Tombstone silver before it reaches the Fairbank rail spur.",
     reward: { cash: 320, reputation: 1, unlock: "shotgun" },
     dialogue: {
       offer: [
-        { speaker: "Rosa", text: "Rail company locked our silver in a freight wagon. Very inconsiderate." },
+        { speaker: "Rosa", text: "The Fairbank agents locked our Tombstone silver in a freight wagon. Very inconsiderate." },
         { speaker: "Jane", text: "You want the lock opened or the guards buried?" },
         { speaker: "Rosa", text: "I want the wagon here before midnight. The poetry is yours." },
       ],
@@ -165,8 +165,8 @@ export const MISSION_DEFS = Object.freeze([
       ],
     },
     steps: [
-      { type: "talk", target: "rosa", objective: "Meet Rosa Vega at the saloon" },
-      { type: "goTo", target: "railYard", location: "railYard", radius: 190, objective: "Reach the rail yard" },
+      { type: "talk", target: "rosa", objective: "Meet Rosa at the Allen Street saloon" },
+      { type: "goTo", target: "railYard", location: "railYard", radius: 190, objective: "Reach the Fairbank freight yard" },
       { type: "inspect", target: "freight_manifest", location: "depot", radius: 70, objective: "Find the silver wagon on the freight manifest" },
       { type: "collect", target: "wagon_keys", location: "railYard", radius: 55, objective: "Take the freight-wagon keys" },
       { type: "mount", target: "silver_wagon", location: "railYard", radius: 90, objective: "Take control of the silver wagon" },
@@ -181,7 +181,7 @@ export const MISSION_DEFS = Object.freeze([
     giver: "ezra",
     unlockAfter: "silver_run",
     location: "stable",
-    summary: "Chase a hijacked train across the desert and free its captives before it reaches Dustfall.",
+    summary: "Chase a hijacked train from the San Pedro Valley and free its captives before it reaches Tombstone.",
     reward: { cash: 450, reputation: 2, unlock: "repeater" },
     dialogue: {
       offer: [
@@ -207,11 +207,11 @@ export const MISSION_DEFS = Object.freeze([
   {
     id: "mayors_dinner",
     act: 4,
-    title: "The Mayor's Dinner",
+    title: "Dinner at City Hall",
     giver: "mercy",
     unlockAfter: "night_train",
     location: "chapel",
-    summary: "Expose the thing wearing the mayor's smile and escape its manor with proof.",
+    summary: "Follow a City Hall invitation, expose the thing wearing the mayor's smile, and escape with proof.",
     reward: { cash: 600, reputation: 2, unlock: "dynamite" },
     dialogue: {
       offer: [
@@ -226,7 +226,7 @@ export const MISSION_DEFS = Object.freeze([
     },
     steps: [
       { type: "talk", target: "mercy", objective: "Speak with Sister Mercy" },
-      { type: "inspect", target: "invitation", location: "town", radius: 70, objective: "Inspect the mayor's invitation" },
+      { type: "inspect", target: "invitation", location: "town", radius: 70, objective: "Inspect the City Hall invitation" },
       { type: "goTo", target: "manor", location: "manor", radius: 180, objective: "Enter Blackthorn Manor grounds" },
       { type: "inspect", target: "masked_guests", location: "manor", count: 3, radius: 75, objective: "Identify three disguised vampires" },
       { type: "collect", target: "cellar_key", location: "manor", radius: 55, objective: "Steal the cellar key" },
@@ -243,7 +243,7 @@ export const MISSION_DEFS = Object.freeze([
     giver: "sheriff",
     unlockAfter: "mayors_dinner",
     location: "sheriff",
-    summary: "Defend Dustfall, shatter the county's blood altars, and end Silas Vale before dawn.",
+    summary: "Defend Tombstone, shatter the county's blood altars, and end Silas Vale before dawn.",
     reward: { cash: 1000, reputation: 5, unlock: "postgame" },
     dialogue: {
       offer: [
@@ -258,13 +258,13 @@ export const MISSION_DEFS = Object.freeze([
       ],
       epilogue: [
         { speaker: "Mercer", text: "What do I tell the territorial office?" },
-        { speaker: "Jane", text: "Tell them Dustfall survived the night." },
+        { speaker: "Jane", text: "Tell them Tombstone survived the night." },
       ],
     },
     steps: [
       { type: "talk", target: "sheriff", objective: "Rally at the sheriff's office" },
-      { type: "goTo", target: "town", location: "town", radius: 220, objective: "Return to Dustfall" },
-      { type: "eliminate", target: "siege_vampire", count: 10, location: "town", objective: "Break the attack on Dustfall" },
+      { type: "goTo", target: "town", location: "town", radius: 220, objective: "Return to Tombstone" },
+      { type: "eliminate", target: "siege_vampire", count: 10, location: "town", objective: "Break the attack on Allen Street" },
       { type: "destroy", target: "chapel_altar", count: 1, location: "chapel", objective: "Destroy the chapel blood altar" },
       { type: "destroy", target: "mine_altar", count: 1, location: "mine", objective: "Destroy the silver-mine blood altar" },
       { type: "destroy", target: "manor_altar", count: 1, location: "manor", objective: "Destroy the manor blood altar" },
@@ -322,24 +322,28 @@ export const SIDE_ACTIVITY_DEFS = Object.freeze([
 
 export const AMBIENT_LINES = Object.freeze({
   civilianDay: [
-    "Dust gets into everything but a closed coffin.",
-    "Train was late again. Conductor looked pale.",
-    "Mercer says the north road is closed after sundown.",
+    "Allen Street dust gets into everything but a closed coffin.",
+    "The Epitaph says the Toughnut is paying four dollars a shift.",
+    "Mercer says the Fremont road is closed after sundown.",
     "That Calico woman rides like the devil owes her money.",
-    "Water tastes like iron today.",
+    "Huachuca water still tastes like iron today.",
+    "The Bird Cage has a new show after sundown.",
+    "White porch posts, red dust, and another hot day in Tombstone.",
   ],
   civilianNight: [
-    "Get indoors. The chapel bell rang twice.",
+    "Get indoors. The chapel bell rang twice beyond Toughnut Street.",
     "Do not answer if someone calls from the cemetery.",
-    "I saw eyes beyond the lantern light.",
-    "The mayor's windows are bright, but nobody casts a shadow.",
+    "I saw eyes beyond the Allen Street lanterns.",
+    "The City Hall windows are bright, but nobody casts a shadow.",
     "Dawn is not far. Keep telling yourself that.",
+    "The Crystal Palace locked its doors early. That never happens.",
   ],
   deputy: [
-    "Holster it inside town limits.",
+    "Holster it inside Tombstone town limits.",
     "We investigate witnesses, not rumors.",
-    "Road is safer before dusk. Not safe—safer.",
-    "Mercer wants every lantern lit tonight.",
+    "Fremont Road is safer before dusk. Not safe—safer.",
+    "Mercer wants every Allen Street lantern lit tonight.",
+    "Keep the boardwalk clear by Fifth and Allen.",
   ],
   outlaw: [
     "Badge cannot follow what it cannot catch.",
@@ -353,8 +357,8 @@ export const AMBIENT_LINES = Object.freeze({
   ],
   wanted: [
     "That is Jane Calico—fetch a deputy!",
-    "Sheriff! Gunfire by the square!",
+    "Marshal! Trouble on Allen Street!",
     "Horse thief! Stop her!",
-    "I saw the whole thing. I am telling Mercer.",
+    "I saw the whole thing. I am running to City Hall.",
   ],
 });

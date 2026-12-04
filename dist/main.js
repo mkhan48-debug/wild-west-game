@@ -10,6 +10,7 @@ import {
 } from './js/actors3d.js';
 import { createAmbientLife3D, updateAmbientLife3D, alertAmbientLife3D } from './js/ambient3d.js';
 import { createFrontierFX3D, updateFrontierFX3D, emitGunSmokeFX3D } from './js/frontierfx3d.js';
+import { createTombstoneBackdrop3D, updateTombstoneBackdrop3D } from './js/tombstoneBackdrop3d.js';
 import { NPC_DEFS, MISSION_DEFS, AMBIENT_LINES } from './js/content.js';
 
 const $ = (id) => document.getElementById(id);
@@ -78,6 +79,7 @@ const raycaster = new THREE.Raycaster();
 const centerNDC = new THREE.Vector2(0, 0);
 const worldVisual = createWorld3D(scene, renderer);
 worldVisual.sun.shadow.mapSize.set(coarsePointer.matches ? 1024 : 2048, coarsePointer.matches ? 1024 : 2048);
+const tombstoneBackdrop = createTombstoneBackdrop3D(scene, renderer);
 const ambientLife = createAmbientLife3D(scene);
 const frontierFX = createFrontierFX3D(scene);
 
@@ -490,7 +492,7 @@ function initRun(newGame = false) {
   game.camera.yaw = Number.isFinite(save.cameraYaw) ? save.cameraYaw : 0; game.camera.pitch = .28;
   game.camera.target.set(spot.x, groundHeightAt(spot.x, spot.z) + 1.5, spot.z);
   setMode('playing'); audio.unlock(); updateMissionHUD(); updateHud(true);
-  showToast('FREE ROAM · Ride anywhere in Blood Moon County', 3.8);
+  showToast('FREE ROAM · Ride anywhere in Cochise County', 3.8);
 }
 
 function setupAttractScene() {
@@ -657,10 +659,10 @@ function restartMission() {
 }
 
 function showCampaignResult() {
-  ui.resultTitle.textContent = 'Dustfall sees the sunrise';
+  ui.resultTitle.textContent = 'Tombstone sees the sunrise';
   ui.resultText.textContent = `Jane broke the Blackthorn reign. ${money(game.money)} earned · ${game.stats.vampires} vampires put down. The whole county remains open.`;
   ui.resultBtn.textContent = 'Continue free roam';
-  game.resultAction = () => { setMode('playing'); showToast('POSTGAME FREE ROAM · Blood Moon County is yours.'); };
+  game.resultAction = () => { setMode('playing'); showToast('POSTGAME FREE ROAM · Cochise County is yours.'); };
   setMode('result');
 }
 
@@ -1433,6 +1435,7 @@ function updateCamera(dt) {
 function updateTimeAndDistrict(dt) {
   game.worldTime = (game.worldTime + dt / 600) % 1;
   worldVisual.update(game.worldTime, dt); dustField.rotation.y += dt * .0015;
+  updateTombstoneBackdrop3D(tombstoneBackdrop, game.worldTime);
   const minutes = Math.floor(game.worldTime * 1440), hour = Math.floor(minutes / 60), minute = minutes % 60;
   const suffix = hour >= 12 ? 'PM' : 'AM', period = isNight() ? 'NIGHT' : game.worldTime > .65 ? 'SUNSET' : game.worldTime < .28 ? 'DAWN' : 'DAY';
   ui.time.textContent = `${hour % 12 || 12}:${String(minute).padStart(2, '0')} ${suffix} · ${period}`;
@@ -1516,7 +1519,8 @@ function update(dt) {
   updateAmbientLife3D(ambientLife, dt * slow, { playerPosition: game.player.mesh.position, wantedLevel: game.wanted.level, windStrength: 1.05 });
   updateFrontierFX3D(frontierFX, dt * slow, {
     playerPosition: game.player.mesh.position, playerSpeed: game.player.speed, mounted: Boolean(game.player.mounted),
-    vehicleType: game.player.mounted?.type, districtId: districtAt3D(game.player.x, game.player.z).id, windStrength: 1.05
+    vehicleType: game.player.mounted?.type, districtId: districtAt3D(game.player.x, game.player.z).id,
+    windStrength: 1.05, worldTime: game.worldTime
   });
   updateMissionObjects(dt); updateEffects(dt); checkMissionProgress(); updateCamera(dt); updateTimeAndDistrict(dt);
   updateInteractionPrompt(); updateHud();
@@ -1638,7 +1642,8 @@ window.addEventListener('blur', () => { input.keys.clear(); input.pressed.clear(
 document.addEventListener('visibilitychange', () => { if (document.hidden && game.mode === 'playing') pauseGame(); });
 window.addEventListener('beforeunload', persist);
 
-resize(); setupAttractScene(); setMode('title'); showElement(ui.continue, save.started); updateMissionHUD(); updateHud(true); worldVisual.update(game.worldTime, 0);
+resize(); setupAttractScene(); setMode('title'); showElement(ui.continue, save.started); updateMissionHUD(); updateHud(true);
+worldVisual.update(game.worldTime, 0); updateTombstoneBackdrop3D(tombstoneBackdrop, game.worldTime);
 requestAnimationFrame(frame);
 
 

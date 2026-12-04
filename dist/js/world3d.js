@@ -14,17 +14,17 @@ export const WORLD3D = Object.freeze({
 });
 
 export const LOCATIONS3D = Object.freeze({
-  town: { x: 0, z: 0, name: 'Dustfall' },
-  dustfall: { x: 0, z: 0, name: 'Dustfall' },
-  sheriff: { x: -105, z: -36, name: "Sheriff's Office" },
-  saloon: { x: 92, z: -42, name: 'The Velvet Spur' },
-  store: { x: -20, z: 105, name: 'General Store' },
-  stable: { x: 188, z: 116, name: 'Dustfall Stable' },
+  town: { x: 0, z: 0, name: 'Tombstone · Allen Street' },
+  dustfall: { x: 0, z: 0, name: 'Tombstone · Allen Street' },
+  sheriff: { x: -105, z: -36, name: 'Tombstone City Hall & Marshal' },
+  saloon: { x: 92, z: -42, name: 'The Oriental Saloon' },
+  store: { x: -20, z: 105, name: "Vogan's General Store" },
+  stable: { x: 188, z: 116, name: 'Crabtree Livery Stable' },
   ranch: { x: 0, z: 445, name: 'Calico Ranch' },
   chapel: { x: -88, z: -345, name: 'Hollow Chapel' },
   cemetery: { x: -248, z: -348, name: 'Hollow Cemetery' },
   railYard: { x: 460, z: 38, name: 'Rail Yard' },
-  depot: { x: 330, z: -16, name: 'Dustfall Depot' },
+  depot: { x: 330, z: -16, name: 'Tombstone Freight Depot' },
   canyon: { x: -505, z: 55, name: 'Red Canyon' },
   mine: { x: -535, z: -440, name: 'Argent Mine' },
   manor: { x: 525, z: -405, name: 'Blackthorn Manor' },
@@ -37,35 +37,35 @@ export const DISTRICTS3D = Object.freeze([
   { id: 'hollow', name: 'Hollow Cemetery', x: -350, z: -650, w: 510, d: 440 },
   { id: 'blackthorn', name: 'Blackthorn Estate', x: 270, z: -660, w: 580, d: 470 },
   { id: 'canyon', name: 'Red Canyon', x: -890, z: -250, w: 600, d: 520 },
-  { id: 'dustfall', name: 'Dustfall', x: -285, z: -205, w: 610, d: 440 },
-  { id: 'rail-yard', name: 'Dustfall Rail Yard', x: 310, z: -190, w: 550, d: 420 },
+  { id: 'dustfall', name: 'Tombstone · Arizona Territory', x: -285, z: -205, w: 610, d: 440 },
+  { id: 'rail-yard', name: 'Tombstone Freight Yard', x: 310, z: -190, w: 550, d: 420 },
   { id: 'outlaw-country', name: 'Outlaw Country', x: -850, z: 275, w: 620, d: 390 },
   { id: 'south-desert', name: 'South Desert', x: -220, z: 255, w: 1060, d: 410 },
 ]);
 
 const BUILDING_SPECS = [
-  { id: 'sheriff', name: 'SHERIFF', x: -105, z: -66, w: 58, d: 43, h: 27, wall: 0x9b6442, roof: 0x4a332a, trim: 0xe1c18b, door: 'south' },
-  { id: 'saloon', name: 'VELVET SPUR', x: 92, z: -73, w: 76, d: 52, h: 36, wall: 0x8b4830, roof: 0x3a2523, trim: 0xd79752, door: 'south', balcony: true },
-  { id: 'hotel', name: 'HOTEL', x: 182, z: -66, w: 53, d: 44, h: 33, wall: 0x806047, roof: 0x40352f, trim: 0xcfb181, door: 'south' },
-  { id: 'doctor', name: 'DOCTOR', x: -170, z: 92, w: 53, d: 40, h: 26, wall: 0xaa8059, roof: 0x58483d, trim: 0xe2cba4, door: 'north' },
-  { id: 'general', name: 'GENERAL STORE', x: -20, z: 128, w: 68, d: 43, h: 29, wall: 0x97704c, roof: 0x4a392f, trim: 0xd9ba82, door: 'north' },
-  { id: 'gunsmith', name: 'GUNSMITH', x: 78, z: 118, w: 55, d: 42, h: 26, wall: 0x73543f, roof: 0x3a302c, trim: 0xc7a46e, door: 'north' },
-  { id: 'stable', name: 'STABLE', x: 205, z: 136, w: 86, d: 58, h: 26, wall: 0x754a34, roof: 0x3b2d29, trim: 0xae7d4f, door: 'west' },
-  { id: 'newspaper', name: 'DUSTFALL GAZETTE', x: 230, z: 205, w: 49, d: 39, h: 25, wall: 0x8a684f, roof: 0x40332d, trim: 0xd0b17f, door: 'north' },
-  { id: 'assay', name: 'ASSAY OFFICE', x: -244, z: 96, w: 47, d: 37, h: 24, wall: 0x86634a, roof: 0x43352f, trim: 0xc5a171, door: 'north' },
-  { id: 'barber', name: 'BARBER', x: 254, z: -69, w: 43, d: 38, h: 24, wall: 0x9e7652, roof: 0x49372f, trim: 0xe1c393, door: 'south' },
-  { id: 'boarding-house', name: 'ROOMS', x: -258, z: -69, w: 49, d: 40, h: 29, wall: 0x79604d, roof: 0x40342e, trim: 0xc5ad83, door: 'south' },
-  { id: 'home-west', name: '', x: -158, z: 190, w: 48, d: 36, h: 23, wall: 0x9a7758, roof: 0x4f3c31, trim: 0xd4b487, door: 'north' },
-  { id: 'home-east', name: '', x: 132, z: 196, w: 51, d: 37, h: 24, wall: 0x7e6a54, roof: 0x44372f, trim: 0xcab38c, door: 'north' },
-  { id: 'home-doctor', name: '', x: -247, z: 181, w: 44, d: 33, h: 21, wall: 0x8c6c50, roof: 0x45372f, trim: 0xcfb182, door: 'north' },
-  { id: 'bank', name: 'BANK', x: -190, z: -67, w: 53, d: 41, h: 30, wall: 0xa59478, roof: 0x514942, trim: 0xe9d8af, door: 'south' },
+  { id: 'sheriff', name: 'CITY HALL · MARSHAL', x: -105, z: -66, w: 58, d: 43, h: 30, wall: 0x9b5d3f, roof: 0x46342d, trim: 0xe2c89b, door: 'south', style: 'city-hall', material: 'brick' },
+  { id: 'saloon', name: 'ORIENTAL SALOON', x: 92, z: -73, w: 76, d: 52, h: 36, wall: 0x7f372d, roof: 0x332522, trim: 0xd7a45e, door: 'south', balcony: true, style: 'oriental', material: 'pressed-metal' },
+  { id: 'hotel', name: 'CRYSTAL PALACE', x: 182, z: -66, w: 57, d: 44, h: 34, wall: 0x9a744f, roof: 0x41342e, trim: 0xe0c492, door: 'south', balcony: true, style: 'crystal', material: 'brick' },
+  { id: 'doctor', name: 'WYATT EARP BUILDING', x: -170, z: 92, w: 53, d: 40, h: 27, wall: 0xad8156, roof: 0x554238, trim: 0xead2a7, door: 'north', style: 'commercial' },
+  { id: 'general', name: "VOGAN'S GENERAL", x: -20, z: 128, w: 68, d: 43, h: 30, wall: 0x8e6747, roof: 0x46352e, trim: 0xe0bc7c, door: 'north', style: 'commercial' },
+  { id: 'gunsmith', name: 'C.S. FLY · PHOTO', x: 78, z: 118, w: 55, d: 42, h: 27, wall: 0x765441, roof: 0x392e2a, trim: 0xd4b178, door: 'north', style: 'fly' },
+  { id: 'stable', name: 'CRABTREE LIVERY', x: 205, z: 136, w: 86, d: 58, h: 27, wall: 0x75513b, roof: 0x3a2d29, trim: 0xc08d5b, door: 'north', style: 'livery' },
+  { id: 'newspaper', name: 'TOMBSTONE EPITAPH', x: 230, z: 205, w: 52, d: 39, h: 26, wall: 0x9a7b5d, roof: 0x41342d, trim: 0xe0c493, door: 'north', style: 'epitaph' },
+  { id: 'assay', name: 'SAN JOSE HOUSE', x: -244, z: 96, w: 47, d: 37, h: 24, wall: 0xa58c70, roof: 0x473a33, trim: 0xd6c1a0, door: 'north', style: 'adobe', material: 'adobe' },
+  { id: 'barber', name: 'BIRD CAGE THEATRE', x: 254, z: -69, w: 47, d: 40, h: 28, wall: 0x8f6248, roof: 0x45342d, trim: 0xe2c69b, door: 'south', style: 'bird-cage', material: 'brick' },
+  { id: 'boarding-house', name: 'O.K. CORRAL', x: -258, z: -69, w: 51, d: 40, h: 25, wall: 0xb1906e, roof: 0x493b33, trim: 0xead6ad, door: 'south', style: 'ok-corral', material: 'adobe' },
+  { id: 'home-west', name: 'COCHISE COURTHOUSE', x: -150, z: 194, w: 78, d: 54, h: 39, wall: 0x9d4d38, roof: 0x49342f, trim: 0xe0c49c, door: 'north', style: 'courthouse', material: 'brick' },
+  { id: 'home-east', name: 'SCHIEFFELIN HALL', x: 125, z: 199, w: 70, d: 44, h: 36, wall: 0xb08d68, roof: 0x4b3a32, trim: 0xe1c79e, door: 'north', style: 'schieffelin', material: 'adobe' },
+  { id: 'home-doctor', name: 'MINERS EXCHANGE', x: -247, z: 181, w: 44, d: 33, h: 22, wall: 0x8c6c50, roof: 0x45372f, trim: 0xcfb182, door: 'north', style: 'commercial' },
+  { id: 'bank', name: 'COCHISE COUNTY BANK', x: -190, z: -67, w: 55, d: 41, h: 31, wall: 0xb09772, roof: 0x50463d, trim: 0xead8b2, door: 'south', style: 'bank', material: 'brick' },
   { id: 'chapel', name: 'HOLLOW CHAPEL', x: -80, z: -380, w: 55, d: 75, h: 39, wall: 0x696a67, roof: 0x2d3034, trim: 0xaaa594, door: 'south', steeple: true },
   { id: 'undertaker', name: 'UNDERTAKER', x: -278, z: -292, w: 49, d: 33, h: 23, wall: 0x5b5048, roof: 0x292725, trim: 0x9d9487, door: 'east' },
   { id: 'mine-office', name: 'ARGENT MINING CO.', x: -588, z: -475, w: 62, d: 39, h: 24, wall: 0x6f5946, roof: 0x39302b, trim: 0xb09262, door: 'south' },
   { id: 'mine-shed', name: '', x: -465, z: -405, w: 38, d: 30, h: 20, wall: 0x5b493a, roof: 0x342b27, trim: 0x8e704e, door: 'west' },
   { id: 'manor', name: 'BLACKTHORN MANOR', x: 535, z: -445, w: 126, d: 84, h: 48, wall: 0x55515d, roof: 0x23252e, trim: 0x98909e, door: 'south', manor: true },
   { id: 'gatehouse', name: '', x: 450, z: -310, w: 40, d: 29, h: 23, wall: 0x4c4853, roof: 0x22232a, trim: 0x817987, door: 'east' },
-  { id: 'depot', name: 'DUSTFALL DEPOT', x: 330, z: -48, w: 83, d: 46, h: 28, wall: 0x916b4c, roof: 0x41342e, trim: 0xd0ae76, door: 'south' },
+  { id: 'depot', name: 'TOMBSTONE FREIGHT', x: 330, z: -48, w: 83, d: 46, h: 28, wall: 0x916b4c, roof: 0x41342e, trim: 0xd0ae76, door: 'south' },
   { id: 'freight', name: 'FREIGHT', x: 500, z: -54, w: 101, d: 55, h: 31, wall: 0x6e4d3d, roof: 0x342d2a, trim: 0xa7805c, door: 'south' },
   { id: 'rail-shed', name: '', x: 560, z: 122, w: 78, d: 45, h: 27, wall: 0x61493c, roof: 0x302c2a, trim: 0x8e704f, door: 'west' },
   { id: 'ranch-house', name: 'CALICO RANCH', x: -30, z: 430, w: 87, d: 57, h: 29, wall: 0x986747, roof: 0x49332c, trim: 0xdab57b, door: 'south' },
@@ -85,7 +85,7 @@ export const COLLIDERS3D = [
   { id: 'canyon-spur', shape: 'rect', x: -505, z: 230, w: 215, d: 85 },
   { id: 'mine-mouth', shape: 'rect', x: -700, z: -510, w: 78, d: 78 },
   { id: 'manor-fountain', shape: 'circle', x: 535, z: -315, r: 22 },
-  { id: 'town-well', shape: 'circle', x: -8, z: 12, r: 13 },
+  { id: 'town-well', shape: 'circle', x: 304, z: 228, r: 13 },
   { id: 'water-tower', shape: 'circle', x: 665, z: 30, r: 17 },
   { id: 'ranch-well', shape: 'circle', x: 25, z: 535, r: 12 },
   { id: 'canyon-rock-a', shape: 'circle', x: -565, z: -180, r: 28 },
@@ -133,7 +133,7 @@ export function lineBlocked3D(x1, z1, x2, z2) {
 
 export function districtAt3D(x, z) {
   return DISTRICTS3D.find((d) => x >= d.x && x <= d.x + d.w && z >= d.z && z <= d.z + d.d)
-    || { id: 'badlands', name: 'Blood Moon County' };
+    || { id: 'badlands', name: 'Cochise County · Arizona Territory' };
 }
 
 export function groundHeightAt(x, z) {
@@ -147,7 +147,17 @@ export function groundHeightAt(x, z) {
 }
 
 const ROAD_PATHS = [
+  // Tombstone's 1882 grid: Allen Street is the broad commercial spine,
+  // with Fremont to the north, Toughnut to the south, and numbered cross streets.
   { width: 38, points: [[-285, 0], [315, 0]] },
+  { width: 25, points: [[-305, -148], [325, -148]] },
+  { width: 22, points: [[-305, 258], [325, 258]] },
+  { width: 23, points: [[-272, -175], [-272, 282]] },
+  { width: 23, points: [[-168, -175], [-168, 282]] },
+  { width: 23, points: [[-62, -175], [-62, 282]] },
+  { width: 23, points: [[48, -175], [48, 282]] },
+  { width: 23, points: [[158, -175], [158, 282]] },
+  { width: 23, points: [[268, -175], [268, 282]] },
   { width: 18, points: [[-5, -5], [-18, -210], [-90, -335]] },
   { width: 21, points: [[0, 18], [-5, 245], [0, 445]] },
   { width: 18, points: [[275, 8], [365, 20], [520, 55]] },
@@ -182,16 +192,16 @@ function makeGroundTexture(renderer) {
   canvas.height = 768;
   const context = canvas.getContext('2d');
   const gradient = context.createLinearGradient(0, 0, 768, 768);
-  gradient.addColorStop(0, '#9a643f');
-  gradient.addColorStop(.46, '#b47749');
-  gradient.addColorStop(1, '#83563c');
+  gradient.addColorStop(0, '#946849');
+  gradient.addColorStop(.46, '#b98558');
+  gradient.addColorStop(1, '#7e5944');
   context.fillStyle = gradient;
   context.fillRect(0, 0, 768, 768);
   const random = seededRandom(0x51c0ffee);
   for (let i = 0; i < 12000; i++) {
     const tone = random() > .56 ? 28 : -30;
     const alpha = .025 + random() * .07;
-    context.fillStyle = tone > 0 ? `rgba(255,218,160,${alpha})` : `rgba(54,29,22,${alpha})`;
+    context.fillStyle = tone > 0 ? `rgba(245,220,173,${alpha})` : `rgba(58,39,31,${alpha})`;
     const size = .4 + random() * 2.5;
     context.fillRect(random() * 768, random() * 768, size * 2.3, size);
   }
@@ -261,13 +271,122 @@ function signTexture(text, foreground = '#f2d19a', background = '#38251f') {
   context.lineWidth = 12;
   context.strokeRect(8, 8, canvas.width - 16, canvas.height - 16);
   context.fillStyle = foreground;
-  context.font = `800 ${text.length > 14 ? 48 : 58}px Georgia, serif`;
+  const fontSize = clamp(Math.floor(730 / Math.max(10, text.length)), 28, 58);
+  context.font = `800 ${fontSize}px Georgia, serif`;
   context.textAlign = 'center';
   context.textBaseline = 'middle';
   context.fillText(text, 256, 66);
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
   return texture;
+}
+
+function addBoardwalkPlanks(building, spec, frontZ) {
+  const points = [];
+  const halfWidth = (spec.w + 8) / 2;
+  for (let x = -halfWidth + 2.4; x < halfWidth; x += 2.8) {
+    points.push(new THREE.Vector3(x, 1.13, frontZ - .2), new THREE.Vector3(x, 1.13, frontZ + 8.15));
+  }
+  const seams = new THREE.LineSegments(
+    new THREE.BufferGeometry().setFromPoints(points),
+    new THREE.LineBasicMaterial({ color: 0x39271f, transparent: true, opacity: .55 }),
+  );
+  building.add(seams);
+}
+
+function addHistoricFacade(building, spec, frontZ, trimMaterial, wallMaterial) {
+  const style = spec.style;
+  const falseFrontStyles = new Set(['city-hall', 'oriental', 'crystal', 'commercial', 'fly', 'epitaph', 'bird-cage', 'ok-corral', 'bank']);
+  if (falseFrontStyles.has(style)) {
+    const stepped = style === 'ok-corral';
+    const facadeHeight = stepped ? 9 : style === 'city-hall' ? 11 : 8;
+    const facade = setShadow(new THREE.Mesh(new THREE.BoxGeometry(spec.w + 1.8, facadeHeight, 1.15), wallMaterial));
+    facade.position.set(0, spec.h + facadeHeight * .32, frontZ + .48);
+    building.add(facade);
+    const cornice = setShadow(new THREE.Mesh(new THREE.BoxGeometry(spec.w + 5, 1.25, 2.05), trimMaterial));
+    cornice.position.set(0, spec.h + facadeHeight * .79, frontZ + .72);
+    building.add(cornice);
+    if (stepped) {
+      const crown = setShadow(new THREE.Mesh(new THREE.BoxGeometry(spec.w * .48, 4.4, 1.3), wallMaterial));
+      crown.position.set(0, spec.h + facadeHeight + 1.1, frontZ + .5);
+      building.add(crown);
+    }
+  }
+
+  if (spec.material === 'brick') {
+    for (const side of [-1, 1]) {
+      for (let row = 0; row < 6; row++) {
+        const quoin = setShadow(new THREE.Mesh(new THREE.BoxGeometry(3.1, 3.4, 1.5), trimMaterial));
+        quoin.position.set(side * (spec.w / 2 + .45), 2.1 + row * 5.2, frontZ + .55);
+        building.add(quoin);
+      }
+    }
+    for (let y = 5; y < spec.h; y += 5.2) {
+      const course = new THREE.Mesh(new THREE.BoxGeometry(spec.w - 5, .24, .2), trimMaterial);
+      course.position.set(0, y, frontZ + .64); course.castShadow = false; building.add(course);
+    }
+  }
+
+  if (style === 'oriental') {
+    for (let x = -spec.w * .38; x <= spec.w * .38; x += spec.w * .19) {
+      const pressedPanel = new THREE.Mesh(new THREE.BoxGeometry(.55, 12, .55), trimMaterial);
+      pressedPanel.position.set(x, spec.h - 7, frontZ + .95); building.add(pressedPanel);
+    }
+    const medallion = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.2, .65, 18), material(0xc18a43, .35, .62));
+    medallion.rotation.x = Math.PI / 2; medallion.position.set(0, spec.h + 4, frontZ + 1.25); building.add(medallion);
+  }
+
+  if (style === 'city-hall') {
+    for (const x of [-spec.w * .43, -spec.w * .15, spec.w * .15, spec.w * .43]) {
+      const finial = setShadow(new THREE.Mesh(new THREE.ConeGeometry(1.25, 4.5, 8), trimMaterial));
+      finial.position.set(x, spec.h + 11, frontZ + .72); building.add(finial);
+    }
+    const pediment = setShadow(new THREE.Mesh(new THREE.ConeGeometry(9, 6.5, 3), trimMaterial));
+    pediment.position.set(0, spec.h + 8.4, frontZ + 1); pediment.rotation.z = -Math.PI / 2; building.add(pediment);
+  }
+
+  if (style === 'bird-cage') {
+    for (const x of [-13, 0, 13]) {
+      const recess = new THREE.Mesh(new THREE.PlaneGeometry(8, 12), material(0x211b1a, .88, .01));
+      recess.position.set(x, 7.2, frontZ + 1.02); building.add(recess);
+      const arch = new THREE.Mesh(new THREE.TorusGeometry(4.1, .48, 7, 20, Math.PI), trimMaterial);
+      arch.position.set(x, 13.1, frontZ + 1.2); building.add(arch);
+    }
+  }
+
+  if (style === 'courthouse') {
+    const pavilion = setShadow(new THREE.Mesh(new THREE.BoxGeometry(spec.w * .38, spec.h * .9, 7), wallMaterial));
+    pavilion.position.set(0, spec.h * .48, frontZ + 3.4); building.add(pavilion);
+    for (const x of [-8.5, 8.5]) {
+      const column = setShadow(new THREE.Mesh(new THREE.CylinderGeometry(1.2, 1.45, 18, 12), trimMaterial));
+      column.position.set(x, 9.2, frontZ + 8); building.add(column);
+    }
+    const belt = setShadow(new THREE.Mesh(new THREE.BoxGeometry(spec.w + 2, 1.2, spec.d + 2), trimMaterial));
+    belt.position.y = spec.h * .5; building.add(belt);
+    const cupola = setShadow(new THREE.Mesh(new THREE.BoxGeometry(16, 12, 16), wallMaterial));
+    cupola.position.set(0, spec.h + 14, -2); building.add(cupola);
+    for (const side of [-1, 1]) for (const z of [-1, 1]) {
+      const window = new THREE.Mesh(new THREE.PlaneGeometry(4.2, 6), material(0x26353b, .32, .08));
+      window.position.set(side * 8.02, spec.h + 14, z * 3.2); window.rotation.y = side * Math.PI / 2; building.add(window);
+    }
+    const cupolaRoof = setShadow(new THREE.Mesh(new THREE.ConeGeometry(13, 8, 4), material(spec.roof, .68, .12)));
+    cupolaRoof.position.set(0, spec.h + 24, -2); cupolaRoof.rotation.y = Math.PI / 4; building.add(cupolaRoof);
+    const railMat = material(0x332b28, .48, .55);
+    for (let i = 0; i < 12; i++) {
+      const angle = i / 12 * TAU;
+      const rail = new THREE.Mesh(new THREE.CylinderGeometry(.16, .16, 4.5, 6), railMat);
+      rail.position.set(Math.cos(angle) * 11, spec.h + 27.4, -2 + Math.sin(angle) * 11); building.add(rail);
+    }
+  }
+
+  if (style === 'schieffelin') {
+    for (const x of [-spec.w * .42, spec.w * .42]) {
+      const pilaster = setShadow(new THREE.Mesh(new THREE.BoxGeometry(3.4, spec.h + 3, 3), trimMaterial));
+      pilaster.position.set(x, spec.h / 2, frontZ + .4); building.add(pilaster);
+    }
+    const dateStone = new THREE.Mesh(new THREE.PlaneGeometry(13, 4.5), new THREE.MeshBasicMaterial({ map: signTexture('1881', '#5b392a', '#d6c09b') }));
+    dateStone.position.set(0, spec.h - 4, frontZ + .82); building.add(dateStone);
+  }
 }
 
 function addFacadeWindow(group, x, y, z, side, trimColor, glow = false) {
@@ -288,6 +407,9 @@ function addBuilding(group, spec, lanternAnchors) {
   const y = groundHeightAt(spec.x, spec.z);
   const building = new THREE.Group();
   building.position.set(spec.x, y, spec.z);
+  // South-row buildings face north toward Allen Street; the rest retain the
+  // original south-facing frontage so gameplay coordinates remain unchanged.
+  if (spec.door === 'north') building.rotation.y = Math.PI;
   building.name = spec.id;
   const wallMaterial = material(spec.wall, .87, .01);
   const trimMaterial = material(spec.trim, .68, .02);
@@ -341,15 +463,20 @@ function addBuilding(group, spec, lanternAnchors) {
   const boardwalk = setShadow(new THREE.Mesh(new THREE.BoxGeometry(spec.w + 9, 1.1, 9), material(0x725039, .95, 0)));
   boardwalk.position.set(0, .55, spec.d / 2 + 4.2);
   building.add(boardwalk);
-  const awning = setShadow(new THREE.Mesh(new THREE.BoxGeometry(spec.w + 4, .8, 8), trimMaterial));
-  awning.position.set(0, Math.min(spec.h - 3, 17), spec.d / 2 + 3.2);
-  awning.rotation.x = -.12;
-  building.add(awning);
-  for (let x = -spec.w / 2 + 4; x <= spec.w / 2 - 4; x += Math.max(13, spec.w / 4)) {
-    const post = setShadow(new THREE.Mesh(new THREE.CylinderGeometry(.55, .7, Math.min(spec.h - 3, 17), 8), trimMaterial));
-    post.position.set(x, Math.min(spec.h - 3, 17) / 2, spec.d / 2 + 7);
-    building.add(post);
+  addBoardwalkPlanks(building, spec, spec.d / 2 + .4);
+  if (!['courthouse', 'schieffelin'].includes(spec.style)) {
+    const awning = setShadow(new THREE.Mesh(new THREE.BoxGeometry(spec.w + 4, .8, 8), trimMaterial));
+    awning.position.set(0, Math.min(spec.h - 3, 17), spec.d / 2 + 3.2);
+    awning.rotation.x = -.12;
+    building.add(awning);
+    for (let x = -spec.w / 2 + 4; x <= spec.w / 2 - 4; x += Math.max(13, spec.w / 4)) {
+      const post = setShadow(new THREE.Mesh(new THREE.CylinderGeometry(.55, .7, Math.min(spec.h - 3, 17), 8), trimMaterial));
+      post.position.set(x, Math.min(spec.h - 3, 17) / 2, spec.d / 2 + 7);
+      building.add(post);
+    }
   }
+
+  addHistoricFacade(building, spec, frontZ, trimMaterial, wallMaterial);
 
   if (spec.name) {
     const sign = new THREE.Mesh(new THREE.PlaneGeometry(Math.min(spec.w * .82, 56), 10), new THREE.MeshBasicMaterial({ map: signTexture(spec.name), transparent: false }));
@@ -397,8 +524,9 @@ function addBuilding(group, spec, lanternAnchors) {
   }
 
   group.add(building);
-  lanternAnchors.push({ x: spec.x - spec.w * .32, z: spec.z + spec.d / 2 + 8, y: y + 12 });
-  lanternAnchors.push({ x: spec.x + spec.w * .32, z: spec.z + spec.d / 2 + 8, y: y + 12 });
+  const frontage = spec.door === 'north' ? -1 : 1;
+  lanternAnchors.push({ x: spec.x - spec.w * .32, z: spec.z + frontage * (spec.d / 2 + 8), y: y + 12 });
+  lanternAnchors.push({ x: spec.x + spec.w * .32, z: spec.z + frontage * (spec.d / 2 + 8), y: y + 12 });
   return building;
 }
 
@@ -550,7 +678,8 @@ function createTownClutter(group) {
 
   for (const [x, z, length, rotation] of [
     [-103, -36, 22, 0], [90, -37, 25, 0], [193, -36, 18, 0], [-18, 160, 24, 0],
-    [197, 170, 28, 0], [-37, 478, 24, 0], [86, 493, 24, 0], [357, 456, 19, 0],
+    [197, 170, 28, 0], [-20, 96, 25, 0], [78, 91, 22, 0], [205, 96, 30, 0],
+    [-37, 478, 24, 0], [86, 493, 24, 0], [357, 456, 19, 0],
   ]) addHitchingRail(group, x, z, length, rotation);
   addWaterTrough(group, 166, 176, 0, 19);
   addWaterTrough(group, 30, 488, .12, 18);
@@ -632,6 +761,59 @@ function createRanchDetails(group) {
   return animated;
 }
 
+function createTombstoneHistoricCore(group) {
+  const adobe = material(0xa98a67, .97, .01);
+  const paleAdobe = material(0xc0a17a, .98, 0);
+  const timber = material(0x4a3226, .96, .01);
+  const iron = material(0x39383a, .42, .7);
+
+  // The O.K. Corral office stood on Allen between Third and Fourth; its long
+  // stable yard ran north toward Fremont. The low stepped adobe wall and timber
+  // pens make that footprint legible from both streets.
+  const corral = new THREE.Group();
+  corral.position.set(-258, groundHeightAt(-258, -94), -94);
+  const rearWall = setShadow(new THREE.Mesh(new THREE.BoxGeometry(58, 8, 2.2), adobe)); rearWall.position.set(0, 4, -55); corral.add(rearWall);
+  for (const side of [-1, 1]) {
+    const wall = setShadow(new THREE.Mesh(new THREE.BoxGeometry(2.2, 8, 108), adobe)); wall.position.set(side * 29, 4, -1); corral.add(wall);
+    const crown = setShadow(new THREE.Mesh(new THREE.BoxGeometry(4.5, 3.5, 11), paleAdobe)); crown.position.set(side * 29, 9.2, 48); corral.add(crown);
+  }
+  for (let z = -45; z <= 36; z += 18) {
+    const rail = setShadow(new THREE.Mesh(new THREE.BoxGeometry(48, .7, .7), timber)); rail.position.set(0, 4.1, z); corral.add(rail);
+    for (const x of [-24, 0, 24]) { const post = setShadow(new THREE.Mesh(new THREE.BoxGeometry(.8, 6, .8), timber)); post.position.set(x, 3, z); corral.add(post); }
+  }
+  const gate = setShadow(new THREE.Mesh(new THREE.BoxGeometry(18, 6, .8), timber)); gate.position.set(0, 3.2, 47); corral.add(gate);
+  group.add(corral);
+
+  // Wagon ruts and hoof-worn tracks keep broad Allen Street from reading like
+  // a clean modern plaza.
+  const rutMaterial = new THREE.LineBasicMaterial({ color: 0x6e4937, transparent: true, opacity: .5 });
+  for (const z of [-10, -5, 7, 12]) {
+    const points = [];
+    for (let x = -300; x <= 320; x += 22) points.push(new THREE.Vector3(x, groundHeightAt(x, z) + .17, z + Math.sin(x * .035 + z) * 1.1));
+    group.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(points), rutMaterial));
+  }
+
+  // Courthouse flagstaff and fenced forecourt, based on the 1882 brick
+  // courthouse's formal civic frontage.
+  const poleX = -128; const poleZ = 156; const poleY = groundHeightAt(poleX, poleZ);
+  const pole = setShadow(new THREE.Mesh(new THREE.CylinderGeometry(.28, .42, 34, 9), iron)); pole.position.set(poleX, poleY + 17, poleZ); group.add(pole);
+  const flag = new THREE.Mesh(new THREE.PlaneGeometry(10, 5.8), material(0x8f342e, .68, .02, { side: THREE.DoubleSide }));
+  flag.position.set(poleX + 5.1, poleY + 30.2, poleZ); group.add(flag);
+  addHitchingRail(group, -150, 155, 30, 0);
+
+  const addStreetSign = (x, z, a, b) => {
+    const post = setShadow(new THREE.Mesh(new THREE.CylinderGeometry(.26, .38, 13, 7), iron));
+    post.position.set(x, groundHeightAt(x, z) + 6.5, z); group.add(post);
+    const first = new THREE.Mesh(new THREE.PlaneGeometry(12, 3.8), new THREE.MeshBasicMaterial({ map: signTexture(a), side: THREE.DoubleSide }));
+    first.position.set(x, groundHeightAt(x, z) + 11.7, z); group.add(first);
+    const second = new THREE.Mesh(new THREE.PlaneGeometry(12, 3.8), new THREE.MeshBasicMaterial({ map: signTexture(b), side: THREE.DoubleSide }));
+    second.position.set(x, groundHeightAt(x, z) + 9.1, z); second.rotation.y = Math.PI / 2; group.add(second);
+  };
+  addStreetSign(-168, 7, 'ALLEN ST.', 'FOURTH ST.');
+  addStreetSign(48, 7, 'ALLEN ST.', 'FIFTH ST.');
+  addStreetSign(268, 7, 'ALLEN ST.', 'SIXTH ST.');
+}
+
 function createTelegraphNetwork(group) {
   const poleMaterial = material(0x493226, .96, .01);
   const ironMaterial = material(0x36363a, .44, .58);
@@ -678,9 +860,44 @@ function createTelegraphNetwork(group) {
 
 function createSettlementDetails(group) {
   createTownClutter(group);
+  createTombstoneHistoricCore(group);
   const animated = createRanchDetails(group);
   createTelegraphNetwork(group);
   return { animated };
+}
+
+function createTombstoneHorizon(group) {
+  const random = seededRandom(0x1882a11e);
+  const distant = material(0x65483f, .99, 0);
+  const sunlit = material(0x845943, .98, 0);
+  // A softly faceted rock mass reads as the Mule/Dragoon foothills without
+  // producing the oversized pyramid silhouettes of a simple cone.
+  const mountainGeometry = new THREE.DodecahedronGeometry(1, 1);
+  const backRange = new THREE.InstancedMesh(mountainGeometry, distant, 28);
+  const frontRange = new THREE.InstancedMesh(mountainGeometry, sunlit, 18);
+  const dummy = new THREE.Object3D();
+  for (let i = 0; i < 28; i++) {
+    const north = i < 14;
+    const x = -850 + (i % 14) * 130 + (random() - .5) * 42;
+    const z = north ? -672 : 672;
+    const height = 48 + random() * 68;
+    dummy.position.set(x, groundHeightAt(x, z) + height * .3, z);
+    dummy.rotation.set(0, random() * .7, 0);
+    dummy.scale.set(92 + random() * 82, height * .5, 60 + random() * 58);
+    dummy.updateMatrix(); backRange.setMatrixAt(i, dummy.matrix);
+  }
+  for (let i = 0; i < 18; i++) {
+    const east = i < 9;
+    const x = east ? 875 : -875;
+    const z = -610 + (i % 9) * 150 + (random() - .5) * 35;
+    const height = 34 + random() * 48;
+    dummy.position.set(x, groundHeightAt(x, z) + height * .3, z);
+    dummy.rotation.set(0, Math.PI / 4 + random() * .5, 0);
+    dummy.scale.set(76 + random() * 70, height * .5, 68 + random() * 62);
+    dummy.updateMatrix(); frontRange.setMatrixAt(i, dummy.matrix);
+  }
+  backRange.receiveShadow = true; frontRange.receiveShadow = true;
+  group.add(backRange, frontRange);
 }
 
 function createCliffs(group) {
@@ -704,7 +921,9 @@ function createCactiAndRocks(group) {
   const armGeometry = new THREE.CylinderGeometry(.42, .54, 4.8, 7);
   const rockGeometry = new THREE.DodecahedronGeometry(2.7, 0);
   const rockMaterial = material(0x6b4b3c, .98, .01);
-  const cactusCount = 92;
+  // Tombstone sits at roughly 4,500 feet on a high-desert mesa. Keep the
+  // silhouettes sparse and favor low scrub over a dense Sonoran cactus forest.
+  const cactusCount = 58;
   const rockCount = 115;
   const cactusBodies = new THREE.InstancedMesh(cactusGeometry, cactusMaterial, cactusCount);
   const cactusArmsA = new THREE.InstancedMesh(armGeometry, cactusMaterial, cactusCount);
@@ -747,6 +966,26 @@ function createCactiAndRocks(group) {
   for (const instanced of [cactusBodies, cactusArmsA, cactusArmsB, rocks]) {
     instanced.castShadow = true; instanced.receiveShadow = true; group.add(instanced);
   }
+
+  const scrubCount = 170;
+  const scrub = new THREE.InstancedMesh(
+    new THREE.DodecahedronGeometry(1.55, 0),
+    material(0x77724c, .96, 0),
+    scrubCount,
+  );
+  for (let i = 0; i < scrubCount; i++) {
+    let x; let z;
+    do {
+      x = WORLD3D.minX + 20 + random() * (WORLD3D.width - 40);
+      z = WORLD3D.minZ + 20 + random() * (WORLD3D.depth - 40);
+    } while (isBlocked3D(x, z, 1.5) || (Math.abs(x) < 330 && Math.abs(z) < 280));
+    const scale = .55 + random() * 1.25;
+    dummy.position.set(x, groundHeightAt(x, z) + scale * .8, z);
+    dummy.rotation.set(0, random() * TAU, 0);
+    dummy.scale.set(scale * 1.45, scale * .65, scale);
+    dummy.updateMatrix(); scrub.setMatrixAt(i, dummy.matrix);
+  }
+  scrub.castShadow = true; scrub.receiveShadow = true; group.add(scrub);
 }
 
 function createCemetery(group) {
@@ -829,14 +1068,14 @@ function createLandmarks(group) {
   const tankRoof = setShadow(new THREE.Mesh(new THREE.ConeGeometry(17, 9, 18), material(0x3a3432, .48, .52)));
   tankRoof.position.y = 63.5; tower.add(tankRoof); group.add(tower);
 
-  for (const [x, z, radius] of [[-8, 12, 12], [25, 535, 10], [535, -315, 19]]) {
+  for (const [x, z, radius] of [[304, 228, 12], [25, 535, 10], [535, -315, 19]]) {
     const rim = setShadow(new THREE.Mesh(new THREE.CylinderGeometry(radius, radius + 1.5, 4, 24, 1, true), material(0x77706a, .86, .03)));
     rim.position.set(x, groundHeightAt(x, z) + 2, z); group.add(rim);
     const water = new THREE.Mesh(new THREE.CircleGeometry(radius - 1.5, 32), material(0x315a65, .22, .45, { transparent: true, opacity: .82 }));
     water.rotation.x = -Math.PI / 2; water.position.set(x, groundHeightAt(x, z) + 3.4, z); group.add(water);
   }
 
-  const gallows = new THREE.Group(); gallows.position.set(-145, groundHeightAt(-145, 15), 15);
+  const gallows = new THREE.Group(); gallows.position.set(-115, groundHeightAt(-115, 230), 230);
   for (const x of [-10, 10]) { const post = setShadow(new THREE.Mesh(new THREE.BoxGeometry(2.5, 25, 2.5), darkWood)); post.position.set(x, 12.5, 0); gallows.add(post); }
   const beam = setShadow(new THREE.Mesh(new THREE.BoxGeometry(25, 2.5, 2.5), darkWood)); beam.position.y = 24; gallows.add(beam);
   const rope = new THREE.Mesh(new THREE.TorusGeometry(2, .18, 6, 14), material(0x8f7956, 1, 0)); rope.position.set(5, 15, 0); rope.rotation.x = Math.PI / 2; gallows.add(rope); group.add(gallows);
@@ -844,7 +1083,7 @@ function createLandmarks(group) {
 
 function createRoadSigns(group) {
   const signs = [
-    { text: 'DUSTFALL', x: -285, z: -18, ry: Math.PI / 2 },
+    { text: 'TOMBSTONE A.T.', x: -285, z: -18, ry: Math.PI / 2 },
     { text: 'CALICO RANCH', x: -120, z: 320, ry: 0 },
     { text: 'RAIL YARD', x: 300, z: 15, ry: Math.PI / 2 },
     { text: 'BLACKTHORN', x: 320, z: -245, ry: -.62 },
@@ -931,7 +1170,7 @@ function createCampfire(group, x, z) {
 export function createWorld3D(scene, renderer) {
   if (!scene) throw new Error('createWorld3D requires a THREE.Scene');
   const group = new THREE.Group();
-  group.name = 'BloodMoonCounty';
+  group.name = 'TombstoneArizonaTerritory1882';
   scene.add(group);
 
   if (renderer) {
@@ -948,6 +1187,7 @@ export function createWorld3D(scene, renderer) {
   createTerrain(group, renderer);
   createRoads(group);
   createCliffs(group);
+  createTombstoneHorizon(group);
 
   const lanternAnchors = [];
   for (const spec of BUILDING_SPECS) addBuilding(group, spec, lanternAnchors);
